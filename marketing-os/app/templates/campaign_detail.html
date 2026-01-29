@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+
+{% block title %}{{ campaign.name }} - Marketing OS{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Campaign Header -->
+    <div class="md:flex md:items-center md:justify-between mb-8">
+        <div class="flex-1 min-w-0">
+            <h2 class="text-2xl font-bold leading-7 text-gray-900 sm:text-3xl sm:truncate">
+                {{ campaign.name }}
+            </h2>
+            <div class="mt-2 flex items-center text-sm text-gray-500">
+                <span class="mr-3">Campaign #{{ campaign.id }}</span>
+                <span class="mr-3">•</span>
+                <span class="mr-3">Created {{ campaign.created_at.strftime('%Y-%m-%d') }}</span>
+                <span class="mr-3">•</span>
+                <span class="mr-3">Budget: ${{ "%.2f"|format(campaign.budget) }}</span>
+            </div>
+        </div>
+        <div class="mt-4 flex md:mt-0 md:ml-4">
+            {% if campaign.status == 'active' %}
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                <span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>
+                Active
+            </span>
+            {% elif campaign.status == 'planning' %}
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-yellow-100 text-yellow-800">
+                <span class="w-2 h-2 bg-yellow-400 rounded-full mr-2 pulse-slow"></span>
+                Planning
+            </span>
+            {% else %}
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-100 text-gray-800">
+                {{ campaign.status|title }}
+            </span>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Campaign Goal -->
+    <div class="bg-white shadow rounded-lg mb-6 p-6">
+        <h3 class="text-lg font-medium text-gray-900 mb-2">Campaign Goal</h3>
+        <p class="text-gray-700">{{ campaign.goal }}</p>
+    </div>
+
+    <!-- Task Progress -->
+    <div class="bg-white shadow rounded-lg mb-6">
+        <div class="px-6 py-5 border-b border-gray-200">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Agent Task Progress</h3>
+            <p class="mt-1 text-sm text-gray-500">
+                {{ completed_tasks }} of {{ total_tasks }} tasks completed ({{ "%.0f"|format(progress_percent) }}%)
+            </p>
+        </div>
+        <div class="px-6 py-4">
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-6">
+                <div class="bg-blue-600 h-2 rounded-full" style="width: {{ progress_percent }}%"></div>
+            </div>
+
+            <!-- Task Timeline -->
+            <div class="space-y-4">
+                {% for task in tasks %}
+                <div class="flex items-start">
+                    <div class="flex-shrink-0">
+                        {% if task.status == 'completed' %}
+                        <div class="h-8 w-8 rounded-full bg-green-100 flex items-center justify-center">
+                            <svg class="h-5 w-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        {% elif task.status == 'running' %}
+                        <div class="h-8 w-8 rounded-full bg-yellow-100 flex items-center justify-center pulse-slow">
+                            <svg class="h-5 w-5 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        {% elif task.status == 'failed' %}
+                        <div class="h-8 w-8 rounded-full bg-red-100 flex items-center justify-center">
+                            <svg class="h-5 w-5 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        {% else %}
+                        <div class="h-8 w-8 rounded-full bg-gray-100 flex items-center justify-center">
+                            <svg class="h-5 w-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="ml-4 flex-1">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-sm font-medium text-gray-900">
+                                {{ task.agent_type|title }} Agent
+                            </h4>
+                            <span class="text-xs text-gray-500">
+                                {{ task.created_at.strftime('%Y-%m-%d %H:%M') }}
+                            </span>
+                        </div>
+                        <p class="mt-1 text-sm text-gray-600">
+                            {{ task.input_data.get('description', 'Processing task...') }}
+                        </p>
+                        {% if task.output_data and task.output_data.get('message') %}
+                        <p class="mt-1 text-xs text-gray-500">
+                            {{ task.output_data.message }}
+                        </p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+
+                {% if not tasks %}
+                <p class="text-sm text-gray-500 text-center py-4">
+                    No tasks yet. Agents will begin working shortly...
+                </p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Performance Metrics -->
+    <div class="bg-white shadow rounded-lg mb-6">
+        <div class="px-6 py-5 border-b border-gray-200">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Performance Metrics</h3>
+            <p class="mt-1 text-sm text-gray-500">Campaign performance across all channels</p>
+        </div>
+        <div class="px-6 py-6">
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="border-l-4 border-blue-500 pl-4">
+                    <dt class="text-sm font-medium text-gray-500">Impressions</dt>
+                    <dd class="mt-1 text-3xl font-semibold text-gray-900">
+                        {{ "{:,}".format(metrics.get('impressions', 0)) }}
+                    </dd>
+                </div>
+                <div class="border-l-4 border-green-500 pl-4">
+                    <dt class="text-sm font-medium text-gray-500">Clicks</dt>
+                    <dd class="mt-1 text-3xl font-semibold text-gray-900">
+                        {{ "{:,}".format(metrics.get('clicks', 0)) }}
+                    </dd>
+                </div>
+                <div class="border-l-4 border-yellow-500 pl-4">
+                    <dt class="text-sm font-medium text-gray-500">Conversions</dt>
+                    <dd class="mt-1 text-3xl font-semibold text-gray-900">
+                        {{ "{:,}".format(metrics.get('conversions', 0)) }}
+                    </dd>
+                </div>
+                <div class="border-l-4 border-red-500 pl-4">
+                    <dt class="text-sm font-medium text-gray-500">Spend</dt>
+                    <dd class="mt-1 text-3xl font-semibold text-gray-900">
+                        ${{ "%.2f"|format(metrics.get('spend', 0)) }}
+                    </dd>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Associated Leads -->
+    <div class="bg-white shadow rounded-lg">
+        <div class="px-6 py-5 border-b border-gray-200">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Campaign Leads</h3>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Name</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Email</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Score</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Source</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Created</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    {% for lead in leads %}
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                            {{ lead.name }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            {{ lead.email }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                            {{ lead.score }}/100
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            {% if lead.status == 'hot' %}
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">
+                                Hot
+                            </span>
+                            {% elif lead.status == 'warm' %}
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                Warm
+                            </span>
+                            {% else %}
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">
+                                Cold
+                            </span>
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            {{ lead.source|title }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            {{ lead.created_at.strftime('%Y-%m-%d') }}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="px-6 py-4 text-center text-sm text-gray-500">
+                            No leads yet
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,123 @@
+{
+  "tenant_type": "retail",
+  "business_name": "FashionHub",
+  "product_category": "fashion_apparel",
+  "brand_guidelines": {
+    "tone": ["trendy", "friendly", "urgent"],
+    "avoid_terms": [
+      "cheap",
+      "fake",
+      "guaranteed",
+      "limited time (if not true)",
+      "best price ever",
+      "unbeatable"
+    ],
+    "preferred_language": "conversational and engaging",
+    "call_to_action_style": "action-oriented with urgency"
+  },
+  "compliance_rules": {
+    "mandatory_disclosure": "Terms & conditions apply. Prices inclusive of taxes.",
+    "blacklisted_terms": [
+      "100% discount",
+      "free money",
+      "risk-free",
+      "miracle",
+      "cure-all",
+      "guaranteed weight loss"
+    ],
+    "country_specific_rules": {
+      "india": {
+        "required_disclaimers": [
+          "Prices subject to change without notice",
+          "Stock availability may vary"
+        ],
+        "tax_disclosure": "All prices inclusive of GST"
+      }
+    }
+  },
+  "lead_scoring": {
+    "criteria": [
+      {
+        "field": "cart_value",
+        "threshold": 2000,
+        "score": 30,
+        "description": "High-value cart indicates purchase intent"
+      },
+      {
+        "field": "page_visits",
+        "threshold": 3,
+        "score": 25,
+        "description": "Multiple visits show engagement"
+      },
+      {
+        "field": "email_domain",
+        "values": ["gmail.com", "yahoo.com", "outlook.com"],
+        "score": 15,
+        "description": "Personal email domains more likely to convert"
+      },
+      {
+        "field": "time_on_site",
+        "threshold": 300,
+        "score": 20,
+        "description": "More than 5 minutes shows serious interest"
+      },
+      {
+        "field": "email_opens",
+        "threshold": 2,
+        "score": 10,
+        "description": "Email engagement indicates interest"
+      }
+    ],
+    "hot_threshold": 70,
+    "warm_threshold": 40,
+    "cold_threshold": 0
+  },
+  "channels": [
+    "facebook",
+    "instagram",
+    "google_search",
+    "youtube"
+  ],
+  "campaign_defaults": {
+    "max_daily_budget_percentage": 10,
+    "target_demographics": {
+      "age_range": "18-45",
+      "locations": ["urban", "metro"],
+      "interests": ["fashion", "lifestyle", "shopping"]
+    },
+    "ad_schedule": {
+      "peak_hours": [10, 11, 12, 18, 19, 20, 21],
+      "peak_days": ["friday", "saturday", "sunday"]
+    }
+  },
+  "automation_rules": {
+    "auto_pause_campaign": {
+      "enabled": true,
+      "conditions": {
+        "cost_per_conversion": 500,
+        "conversion_rate": 0.01
+      }
+    },
+    "auto_scale_budget": {
+      "enabled": true,
+      "conditions": {
+        "roas_threshold": 3.0,
+        "max_increase_percentage": 20
+      }
+    }
+  },
+  "reporting_preferences": {
+    "metrics_priority": [
+      "conversions",
+      "revenue",
+      "roas",
+      "clicks",
+      "impressions"
+    ],
+    "alert_thresholds": {
+      "low_ctr": 0.01,
+      "high_cpc": 50,
+      "low_conversion_rate": 0.02
+    }
+  }
+}

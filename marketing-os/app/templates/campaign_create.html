@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+
+{% block title %}Create Campaign - Marketing OS{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="md:flex md:items-center md:justify-between mb-8">
+        <div class="flex-1 min-w-0">
+            <h2 class="text-2xl font-bold leading-7 text-gray-900 sm:text-3xl sm:truncate">
+                Create New Campaign
+            </h2>
+            <p class="mt-1 text-sm text-gray-500">
+                Let AI agents plan and execute your marketing campaign
+            </p>
+        </div>
+    </div>
+
+    <div class="bg-white shadow rounded-lg">
+        <form id="campaign-form" class="space-y-6 p-6">
+            <!-- Campaign Name -->
+            <div>
+                <label for="name" class="block text-sm font-medium text-gray-700">
+                    Campaign Name *
+                </label>
+                <input type="text" 
+                       name="name" 
+                       id="name" 
+                       required
+                       class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                       placeholder="e.g., Diwali Festival Sale 2024">
+            </div>
+
+            <!-- Campaign Goal -->
+            <div>
+                <label for="goal" class="block text-sm font-medium text-gray-700">
+                    Campaign Goal *
+                </label>
+                <textarea name="goal" 
+                          id="goal" 
+                          rows="4" 
+                          required
+                          class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                          placeholder="Examples:
+- Increase Diwali sales by 50% compared to last year
+- Generate 500 new leads for our premium collection
+- Drive 10,000 website visits during the holiday season
+- Boost brand awareness among 25-35 age group"></textarea>
+                <p class="mt-2 text-sm text-gray-500">
+                    Describe what you want to achieve. Be specific about metrics and timeframes.
+                </p>
+            </div>
+
+            <!-- Budget -->
+            <div>
+                <label for="budget" class="block text-sm font-medium text-gray-700">
+                    Budget (USD) *
+                </label>
+                <div class="mt-1 relative rounded-md shadow-sm">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <span class="text-gray-500 sm:text-sm">$</span>
+                    </div>
+                    <input type="number" 
+                           name="budget" 
+                           id="budget" 
+                           required
+                           min="0"
+                           step="0.01"
+                           class="block w-full pl-7 pr-12 border border-gray-300 rounded-md py-2 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                           placeholder="0.00">
+                </div>
+                <p class="mt-2 text-sm text-gray-500">
+                    Total budget for this campaign across all channels
+                </p>
+            </div>
+
+            <!-- Date Range -->
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <div>
+                    <label for="start_date" class="block text-sm font-medium text-gray-700">
+                        Start Date
+                    </label>
+                    <input type="date" 
+                           name="start_date" 
+                           id="start_date"
+                           class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+
+                <div>
+                    <label for="end_date" class="block text-sm font-medium text-gray-700">
+                        End Date
+                    </label>
+                    <input type="date" 
+                           name="end_date" 
+                           id="end_date"
+                           class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+            </div>
+
+            <!-- Info Box -->
+            <div class="rounded-md bg-blue-50 p-4">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <svg class="h-5 w-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-sm font-medium text-blue-800">
+                            What happens next?
+                        </h3>
+                        <div class="mt-2 text-sm text-blue-700">
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>AI agents will analyze your goal and break it into actionable steps</li>
+                                <li>Research agent will study your target audience and competitors</li>
+                                <li>Content agent will generate multiple ad copy variants</li>
+                                <li>Compliance agent will review everything for brand guidelines</li>
+                                <li>Campaign agent will launch on your configured channels</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Buttons -->
+            <div class="flex justify-end space-x-3">
+                <a href="{{ url_for('web.dashboard') }}" 
+                   class="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Cancel
+                </a>
+                <button type="submit" 
+                        class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Create Campaign
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Success Message (hidden by default) -->
+    <div id="success-message" class="hidden mt-4 rounded-md bg-green-50 p-4">
+        <div class="flex">
+            <div class="flex-shrink-0">
+                <svg class="h-5 w-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+            </div>
+            <div class="ml-3">
+                <p class="text-sm font-medium text-green-800">
+                    Campaign created! Redirecting to campaign page...
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('campaign-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const formData = new FormData(e.target);
+        const data = {
+            name: formData.get('name'),
+            goal: formData.get('goal'),
+            budget: parseFloat(formData.get('budget')),
+            start_date: formData.get('start_date') || null,
+            end_date: formData.get('end_date') || null
+        };
+        
+        // Disable submit button
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Creating...';
+        
+        try {
+            const response = await fetch('/api/campaigns', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            });
+            
+            const result = await response.json();
+            
+            if (response.ok && result.campaign) {
+                // Show success message
+                document.getElementById('success-message').classList.remove('hidden');
+                
+                // Redirect to campaign detail page
+                setTimeout(() => {
+                    window.location.href = `/campaigns/${result.campaign.id}`;
+                }, 1500);
+            } else {
+                alert('Error creating campaign: ' + (result.message || 'Unknown error'));
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Create Campaign';
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('Failed to create campaign. Please try again.');
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Create Campaign';
+        }
+    });
+
+    // Format budget input
+    document.getElementById('budget').addEventListener('blur', (e) => {
+        if (e.target.value) {
+            e.target.value = parseFloat(e.target.value).toFixed(2);
+        }
+    });
+</script>
+{% endblock %}
